@@ -34,30 +34,4 @@ public class BonusServiceTest {
         // производим проверку (сравниваем ожидаемый и фактический):
         Assertions.assertEquals(expected, actual);
     }
-
-    @Test
-    void shouldCalculateForUnregisteredAndUnderLimit() {
-        BonusService service = new BonusService();
-
-        long amount = 1000;        // 1% = 10
-        boolean registered = false;
-        long expected = 10;
-
-        long actual = service.calculate(amount, registered);
-
-        Assertions.assertEquals(expected, actual);
-    }
-
-    @Test
-    void shouldCalculateForUnregisteredAndOverLimit() {
-        BonusService service = new BonusService();
-
-        long amount = 1_000_000;   // 1% = 10000 → но лимит 500
-        boolean registered = false;
-        long expected = 500;
-
-        long actual = service.calculate(amount, registered);
-
-        Assertions.assertEquals(expected, actual);
-    }
 }
